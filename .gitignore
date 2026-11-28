@@ -1,4 +1,11 @@
-__pycache__/,
-*.pyc,
-Database/
+# Python cash
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/ 
+.venv/
+
+# Datbase files
+data/
 *.db
