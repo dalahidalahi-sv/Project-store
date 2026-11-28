@@ -32,6 +32,9 @@ class Store:
     )
     with SessionLocal.begin() as session:
       product=session.scalar(statement)
+      if product is None:
+        print("ID {id} not found in databade")
+        return
       result_fouction=self.calcul_quantity(order,product)
       if result_fouction == False:
         return
@@ -74,11 +77,11 @@ class Store:
         return 
       else:
         session.rollback()
-        print("ID {id} Not Found in Database")
+        print(f"ID {id} Not Found in Database")
 
   def calcul_quantity(self,order,product):
     if order > product.quantity:
-      print("sory we don't have the quantity now ")
+      print("soory we don't have the quantity now ")
       return False
     product.quantity-=order
   @staticmethod
